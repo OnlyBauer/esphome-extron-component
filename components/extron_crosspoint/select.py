@@ -33,9 +33,11 @@ async def to_code(config):
     parent = await cg.get_variable(config[CONF_CROSSPOINT_ID])
     cg.add(var.set_parent(parent))
     cg.add(var.set_output(config[CONF_OUTPUT]))
-    cg.add(var.set_signal(
-        cg.RawExpression(
-            "esphome::extron_crosspoint::SignalType::" +
-            ("VIDEO" if config[CONF_SIGNAL] == "video" else "AUDIO")
-        )
-    ))
+    signal = cg.RawExpression(
+        "esphome::extron_crosspoint::SignalType::" +
+        ("VIDEO" if config[CONF_SIGNAL] == "video" else "AUDIO")
+    )
+    cg.add(var.set_signal(signal))
+    # Select entities are not Components and have no setup() lifecycle hook.
+    # Register them with the parent during code generation instead.
+    cg.add(parent.register_select(var, config[CONF_OUTPUT], signal))

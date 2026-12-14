@@ -13,7 +13,6 @@ class ExtronCrossPointSelect : public select::Select {
   void publish_input(uint8_t input);
 
  protected:
-  void setup() override;
   void control(const std::string &value) override;
 
   ExtronCrossPoint *parent_{nullptr};

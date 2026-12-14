@@ -6,14 +6,6 @@ namespace extron_crosspoint {
 
 static const char *const TAG = "extron_select";
 
-void ExtronCrossPointSelect::setup() {
-  if (parent_ == nullptr)
-    return;
-  parent_->register_select(this, output_, signal_);
-  // Do not publish a guessed/default state. The first successful query
-  // or tie-feedback message supplies the initial state.
-}
-
 void ExtronCrossPointSelect::publish_input(uint8_t input) {
   std::string option = input == 0
       ? "Input 0 (Disconnected)"
