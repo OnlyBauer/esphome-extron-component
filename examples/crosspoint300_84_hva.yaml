@@ -1,0 +1,132 @@
+esphome:
+  name: extron-crosspoint-300-84-hva
+  friendly_name: Extron CrossPoint 300 84 HVA
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+logger:
+  level: DEBUG
+
+api:
+
+ota:
+  - platform: esphome
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/YOUR_USERNAME/esphome-extron-crosspoint
+      ref: main
+    components: [extron_crosspoint]
+
+uart:
+  id: extron_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 9600
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+
+extron_crosspoint:
+  id: matrix
+  model: crosspoint_300_84_hva
+  uart_id: extron_uart
+  update_interval: 30s
+  response_timeout: 500ms
+  presets:
+    - name: Presentation
+      routes:
+        - output: 1
+          video: 1
+          audio: 1
+        - output: 2
+          video: 2
+          audio: 2
+        - output: 3
+          video: 3
+          audio: 3
+        - output: 4
+          video: 4
+          audio: 4
+    - name: Conference
+      routes:
+        - output: 1
+          video: 5
+          audio: 6
+        - output: 2
+          video: 5
+          audio: 6
+        - output: 3
+          video: 7
+          audio: 8
+        - output: 4
+          video: 7
+          audio: 8
+
+select:
+  - platform: extron_crosspoint
+    crosspoint_id: matrix
+    output: 1
+    signal: video
+    input_count: 8
+    name: "CrossPoint Video Output 1"
+  - platform: extron_crosspoint
+    crosspoint_id: matrix
+    output: 1
+    signal: audio
+    input_count: 8
+    name: "CrossPoint Audio Output 1"
+  - platform: extron_crosspoint
+    crosspoint_id: matrix
+    output: 2
+    signal: video
+    input_count: 8
+    name: "CrossPoint Video Output 2"
+  - platform: extron_crosspoint
+    crosspoint_id: matrix
+    output: 2
+    signal: audio
+    input_count: 8
+    name: "CrossPoint Audio Output 2"
+  - platform: extron_crosspoint
+    crosspoint_id: matrix
+    output: 3
+    signal: video
+    input_count: 8
+    name: "CrossPoint Video Output 3"
+  - platform: extron_crosspoint
+    crosspoint_id: matrix
+    output: 3
+    signal: audio
+    input_count: 8
+    name: "CrossPoint Audio Output 3"
+  - platform: extron_crosspoint
+    crosspoint_id: matrix
+    output: 4
+    signal: video
+    input_count: 8
+    name: "CrossPoint Video Output 4"
+  - platform: extron_crosspoint
+    crosspoint_id: matrix
+    output: 4
+    signal: audio
+    input_count: 8
+    name: "CrossPoint Audio Output 4"
+
+button:
+  - platform: extron_crosspoint
+    crosspoint_id: matrix
+    preset: Presentation
+    name: "CrossPoint Preset Presentation"
+  - platform: extron_crosspoint
+    crosspoint_id: matrix
+    preset: Conference
+    name: "CrossPoint Preset Conference"
+  - platform: extron_crosspoint
+    crosspoint_id: matrix
+    global_preset: 1
+    name: "Recall Extron Global Preset 1"
